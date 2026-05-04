@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Gaming — Ultimate Setup</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tg: {
+              dark: '#0a0a0f',
+              darker: '#06060a',
+              card: '#12121a',
+              purple: '#a855f7',
+              'purple-light': '#c084fc',
+              'purple-dark': '#7c3aed',
+              'purple-deep': '#581c87',
+              violet: '#8b5cf6',
+              white: '#ffffff',
+              muted: '#a1a1aa',
+              border: 'rgba(168,85,247,0.2)',
+            }
+          },
+          fontFamily: {
+            bebas: ['Bebas Neue', 'sans-serif'],
+            cinzel: ['Cinzel', 'serif'],
+            mont: ['Montserrat', 'sans-serif'],
+            poppins: ['Poppins', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: #0a0a0f; color: #ffffff; font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb { background: #7c3aed; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #a855f7; }
+
+    /* Glassmorphism */
+    .glass {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(168,85,247,0.15);
+    }
+    .glass-strong {
+      background: rgba(255,255,255,0.06);
+      backdrop-filter: blur(30px);
+      -webkit-backdrop-filter: blur(30px);
+      border: 1px solid rgba(168,85,247,0.25);
+    }
+    .glass-card {
+      background: rgba(18,18,26,0.6);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(168,85,247,0.12);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .glass-card:hover {
+      background: rgba(18,18,26,0.8);
+      border-color: rgba(168,85,247,0.4);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 60px -15px rgba(168,85,247,0.2);
+    }
+
+    /* Glow Button */
+    .glow-btn {
+      position: relative;
+      background: linear-gradient(135deg, #7c3aed, #a855f7);
+      padding: 14px 36px;
+      border-radius: 8px;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      transition: all 0.3s ease;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .glow-btn::before {
+      content: '';
+      position: absolute;
+      inset: -3px;
+      background: linear-gradient(135deg, #7c3aed, #a855f7, #c084fc);
+      border-radius: 11px;
+      filter: blur(16px);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: -1;
+    }
+    .glow-btn:hover::before { opacity: 1; }
+    .glow-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 30px rgba(168,85,247,0.5), 0 0 60px rgba(168,85,247,0.2);
+    }
+    .glow-btn:active { transform: translateY(0); }
+
+    .glow-btn-outline {
+      position: relative;
+      padding: 14px 36px;
+      border-radius: 8px;
+      font-weight: 600;
+      letter-spacing: 0.025em;
+      border: 1px solid rgba(168,85,247,0.5);
+      background: rgba(168,85,247,0.05);
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+    .glow-btn-outline:hover {
+      border-color: #a855f7;
+      background: rgba(168,85,247,0.1);
+      box-shadow: 0 0 25px rgba(168,85,247,0.3), inset 0 0 25px rgba(168,85,247,0.05);
+      transform: translateY(-2px);
+    }
+
+    /* Glow Text */
+    .text-glow { text-shadow: 0 0 40px rgba(168,85,247,0.5), 0 0 80px rgba(168,85,247,0.2); }
+    .text-glow-sm { text-shadow: 0 0 20px rgba(168,85,247,0.4); }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      animation: float 8s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+    @keyframes float-reverse {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(30px) scale(0.95); }
+    }
+
+    /* Fade in */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Pulse ring */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.9); opacity: 0.6; }
+      100% { transform: scale(1.5); opacity: 0; }
+    }
+    .pulse-ring::after {
+      content: '';
+      position: absolute;
+      inset: -4px;
+      border-radius: inherit;
+      border: 2px solid #a855f7;
+      animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+
+    /* Grid bg */
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(168,85,247,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168,85,247,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Line glow */
+    .line-glow {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(168,85,247,0.5), transparent);
+    }
+
+    /* Shine effect on cards */
+    .shine-effect {
+      position: relative;
+      overflow: hidden;
+    }
+    .shine-effect::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: linear-gradient(
+        to bottom right,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,0) 40%,
+        rgba(255,255,255,0.03) 50%,
+        rgba(255,255,255,0) 60%,
+        rgba(255,255,255,0) 100%
+      );
+      transform: rotate(30deg);
+      transition: transform 0.6s ease;
+    }
+    .shine-effect:hover::after {
+      transform: rotate(30deg) translate(40%, 40%);
+    }
+
+    /* Nav link hover */
+    .nav-link {
+      position: relative;
+      padding-bottom: 2px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #7c3aed, #a855f7);
+      border-radius: 1px;
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Price tag */
+    .price-glow {
+      text-shadow: 0 0 30px rgba(168,85,247,0.6);
+    }
+
+    /* Spec bar */
+    .spec-bar {
+      height: 4px;
+      background: rgba(168,85,247,0.1);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .spec-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #7c3aed, #a855f7);
+      border-radius: 2px;
+      transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+      width: 0;
+    }
+    .spec-bar-fill.animated { width: var(--fill); }
+
+    /* Marquee */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track { animation: marquee 30s linear infinite; }
+    .marquee-track:hover { animation-play-state: paused; }
+
+    /* Mobile menu */
+    .mobile-menu {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .mobile-menu.open { transform: translateX(0); }
+
+    /* Counter */
+    .counter-value { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="grid-bg">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-tg-purple to-tg-violet flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(168,85,247,0.5)] transition-shadow duration-300">
+            <span class="iconify text-white text-xl" data-icon="lucide:gamepad-2"></span>
+          </div>
+          <span class="font-cinzel text-xl font-bold tracking-wider text-white">TECH <span class="text-tg-purple-light">GAMING</span></span>
+        </a>
+
+        <!-- Desktop Nav -->
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#home" class="nav-link text-sm font-mont font-medium text-tg-muted hover:text-white transition-colors">Home</a>
+          <a href="#products" class="nav-link text-sm font-mont font-medium text-tg-muted hover:text-white transition-colors">Setups</a>
+          <a href="#features" class="nav-link text-sm font-mont font-medium text-tg-muted hover:text-white transition-colors">Features</a>
+          <a href="#builds" class="nav-link text-sm font-mont font-medium text-tg-muted hover:text-white transition-colors">Builds</a>
+          <a href="#reviews" class="nav-link text-sm font-mont font-medium text-tg-muted hover:text-white transition-colors">Reviews</a>
+          <a href="#contact" class="nav-link text-sm font-mont font-medium text-tg-muted hover:text-white transition-colors">Contact</a>
+        </div>
+
+        <!-- CTA + Mobile Toggle -->
+        <div class="flex items-center gap-4">
+          <a href="#products" class="hidden sm:inline-flex glow-btn text-sm text-white font-mont">Shop Now</a>
+          <button id="menuToggle" class="md:hidden w-10 h-10 rounded-lg glass flex items-center justify-center hover:border-tg-purple/50 transition-colors">
+            <span class="iconify text-xl text-white" data-icon="lucide:menu" id="menuIcon"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="mobile-menu fixed inset-0 z-[60] bg-tg-darker/95 backdrop-blur-xl flex flex-col">
+    <div class="flex items-center justify-between px-6 h-20">
+      <span class="font-cinzel text-xl font-bold tracking-wider text-white">TECH <span class="text-tg-purple-light">GAMING</span></span>
+      <button id="menuClose" class="w-10 h-10 rounded-lg glass flex items-center justify-center">
+        <span class="iconify text-xl text-white" data-icon="lucide:x"></span>
+      </button>
+    </div>
+    <div class="flex flex-col items-center justify-center flex-1 gap-8">
+      <a href="#home" class="mobile-link font-bebas text-4xl tracking-wider text-tg-muted hover:text-white transition-colors">HOME</a>
+      <a href="#products" class="mobile-link font-bebas text-4xl tracking-wider text-tg-muted hover:text-white transition-colors">SETUPS</a>
+      <a href="#features" class="mobile-link font-bebas text-4xl tracking-wider text-tg-muted hover:text-white transition-colors">FEATURES</a>
+      <a href="#builds" class="mobile-link font-bebas text-4xl tracking-wider text-tg-muted hover:text-white transition-colors">BUILDS</a>
+      <a href="#reviews" class="mobile-link font-bebas text-4xl tracking-wider text-tg-muted hover:text-white transition-colors">REVIEWS</a>
+      <a href="#contact" class="mobile-link font-bebas text-4xl tracking-wider text-tg-muted hover:text-white transition-colors">CONTACT</a>
+      <a href="#products" class="glow-btn text-white font-mont mt-4">Shop Now</a>
+    </div>
+  </div>
+
+  <!-- ============ HERO ============ -->
+  <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <!-- Orbs -->
+    <div class="orb w-[500px] h-[500px] bg-tg-purple/20 top-[-10%] left-[-10%]" style="animation: float 10s ease-in-out infinite;"></div>
+    <div class="orb w-[400px] h-[400px] bg-tg-violet/15 bottom-[-5%] right-[-5%]" style="animation: float-reverse 12s ease-in-out infinite;"></div>
+    <div class="orb w-[300px] h-[300px] bg-tg-purple-deep/20 top-[40%] right-[20%]" style="animation: float 14s ease-in-out infinite 2s;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <!-- Left -->
+        <div class="fade-up">
+          <div class="inline-flex items-center gap-2 glass rounded-full px-4 py-2 mb-8">
+            <span class="w-2 h-2 rounded-full bg-tg-purple animate-pulse"></span>
+            <span class="text-xs font-mont font-medium text-tg-purple-light tracking-wider uppercase">New 2025 Collection</span>
+          </div>
+
+          <h1 class="font-bebas text-6xl sm:text-7xl lg:text-8xl xl:text-9xl leading-[0.9] tracking-wide mb-6">
+            <span class="text-white">LEVEL UP</span><br>
+            <span class="text-glow text-transparent bg-clip-text bg-gradient-to-r from-tg-purple-light via-tg-purple to-tg-violet">YOUR SETUP</span>
+          </h1>
+
+          <p class="font-poppins text-base sm:text-lg text-tg-muted leading-relaxed max-w-lg mb-10">
+            Premium gaming setups engineered for peak performance. Every component handpicked. Every detail perfected. Welcome to the next level.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mb-12">
+            <a href="#products" class="glow-btn text-white font-mont text-sm inline-flex items-center gap-2">
+              Explore Setups
+              <span class="iconify" data-icon="lucide:arrow-right"></span>
+            </a>
+            <a href="#features" class="glow-btn-outline text-white font-mont text-sm inline-flex items-center gap-2">
+              <span class="iconify" data-icon="lucide:play"></span>
+              Watch Video
+            </a>
+          </div>
+
+          <!-- Stats -->
+          <div class="flex gap-8 sm:gap-12">
+            <div>
+              <div class="font-bebas text-3xl sm:text-4xl text-white counter-value" data-target="2500">0</div>
+              <div class="text-xs font-mont text-tg-muted tracking-wider uppercase mt-1">Setups Sold</div>
+            </div>
+            <div class="w-px bg-tg-border"></div>
+            <div>
+              <div class="font-bebas text-3xl sm:text-4xl text-white counter-value" data-target="98">0</div>
+              <div class="text-xs font-mont text-tg-muted tracking-wider uppercase mt-1">% Satisfaction</div>
+            </div>
+            <div class="w-px bg-tg-border"></div>
+            <div>
+              <div class="font-bebas text-3xl sm:text-4xl text-white counter-value" data-target="50">0</div>
+              <div class="text-xs font-mont text-tg-muted tracking-wider uppercase mt-1"+ Awards</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right - Hero Image -->
+        <div class="fade-up relative" style="transition-delay: 0.2s;">
+          <div class="relative rounded-2xl overflow-hidden glass-strong p-1">
+            <img src="https://picsum.photos/seed/gamingsetup-hero/800/600.jpg" alt="Gaming Setup" class="rounded-xl w-full h-auto object-cover" style="aspect-ratio: 4/3;">
+            <!-- Overlay gradient -->
+            <div class="absolute inset-0 rounded-xl bg-gradient-to-t from-tg-dark/60 via-transparent to-tg-purple/10"></div>
+            <!-- Floating badge -->
+            <div class="absolute bottom-6 left-6 glass rounded-xl p-4 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-tg-purple to-tg-violet flex items-center justify-center">
+                <span class="iconify text-white" data-icon="lucide:cpu"></span>
+              </div>
+              <div>
+                <div class="text-sm font-mont font-semibold text-white">RTX 5090 Ready</div>
+                <div class="text-xs font-poppins text-tg-muted">Next-Gen GPU Inside</div>
+              </div>
+            </div>
+          </div>
+          <!-- Decorative ring -->
+          <div class="absolute -top-4 -right-4 w-24 h-24 rounded-full border border-tg-purple/20 animate-[spin_15s_linear_infinite]"></div>
+          <div class="absolute -bottom-4 -left-4 w-16 h-16 rounded-full border border-tg-violet/20 animate-[spin_10s_linear_infinite_reverse]"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-bounce">
+      <span class="text-xs font-mont text-tg-muted tracking-widest uppercase">Scroll</span>
+      <span class="iconify text-tg-purple text-lg" data-icon="lucide:chevron-down"></span>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <section class="py-8 border-y border-tg-border overflow-hidden">
+    <div class="marquee-track flex items-center gap-12 whitespace-nowrap" style="width: max-content;">
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">ASUS ROG</span>
+      <span class="text-tg-purple/30">◆</span>
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">NVIDIA GEFORCE</span>
+      <span class="text-tg-purple/30">◆</span>
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">AMD RYZEN</span>
+      <span class="text-tg-purple/30">◆</span>
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">CORSAIR</span>
+      <span class="text-tg-purple/30">◆</span>
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">RAZER</span>
+      <span class="text-tg-purple/30">◆</span>
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">LOGITECH G</span>
+      <span class="text-tg-purple/30">◆</span>
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">STEELSERIES</span>
+      <span class="text-tg-purple/30">◆</span>
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">HYPERX</span>
+      <span class="text-tg-purple/30">◆</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">ASUS ROG</span>
+      <span class="text-tg-purple/30">◆</span>
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">NVIDIA GEFORCE</span>
+      <span class="text-tg-purple/30">◆</span>
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">AMD RYZEN</span>
+      <span class="text-tg-purple/30">◆</span>
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">CORSAIR</span>
+      <span class="text-tg-purple/30">◆</span>
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">RAZER</span>
+      <span class="text-tg-purple/30">◆</span>
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">LOGITECH G</span>
+      <span class="text-tg-purple/30">◆</span>
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">STEELSERIES</span>
+      <span class="text-tg-purple/30">◆</span>
+      <span class="font-bebas text-2xl tracking-widest text-tg-muted/30">HYPERX</span>
+      <span class="text-tg-purple/30">◆</span>
+    </div>
+  </section>
+
+  <!-- ============ PRODUCTS / SETUPS ============ -->
+  <section id="products" class="relative py-24 sm:py-32">
+    <div class="orb w-[400px] h-[400px] bg-tg-purple/10 top-[20%] right-[-10%]" style="animation: float 12s ease-in-out infinite 1s;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="text-center mb-16 fade-up">
+        <span class="text-xs font-mont font-semibold text-tg-purple-light tracking-[0.25em] uppercase">Our Collection</span>
+        <h2 class="font-cinzel text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-4 mb-6 tracking-wide">
+          Gaming <span class="text-transparent bg-clip-text bg-gradient-to-r from-tg-purple-light to-tg-violet">Setups</span>
+        </h2>
+        <p class="font-poppins text-tg-muted max-w-2xl mx-auto">Choose from our curated gaming setups, each designed for a specific level of play and visual ambition.</p>
+      </div>
+
+      <!-- Product Cards -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="glass-card shine-effect rounded-2xl overflow-hidden fade-up group">
+          <div class="relative overflow-hidden">
+            <img src="https://picsum.photos/seed/setup-starter/600/400.jpg" alt="Starter Setup" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-tg-dark/80 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4 glass rounded-full px-3 py-1">
+              <span class="text-xs font-mont font-semibold text-tg-purple-light">STARTER</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-mont text-xl font-bold text-white mb-2">Entry Forge</h3>
+            <p class="font-poppins text-sm text-tg-muted mb-4 leading-relaxed">Perfect 1080p gaming. RGB keyboard, 27" monitor, and immersive audio for beginners.</p>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-bebas text-3xl text-tg-purple-light price-glow">$899</span>
+              <div class="flex items-center gap-1">
+                <span class="iconify text-yellow-400 text-sm" data-icon="lucide:star"></span>
+                <span class="text-sm font-poppins text-tg-muted">4.8</span>
+              </div>
+            </div>
+            <button class="glow-btn w-full text-white text-sm font-mont flex items-center justify-center gap-2">
+              Add to Cart
+              <span class="iconify" data-icon="lucide:shopping-cart"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2 - Featured -->
+        <div class="glass-card shine-effect rounded-2xl overflow-hidden fade-up group relative" style="transition-delay: 0.1s;">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-tg-purple via-tg-purple-light to-tg-violet z-10"></div>
+          <div class="relative overflow-hidden">
+            <img src="https://picsum.photos/seed/setup-pro-gamer/600/400.jpg" alt="Pro Setup" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-tg-dark/80 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4 glass-strong rounded-full px-3 py-1 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-tg-purple animate-pulse"></span>
+              <span class="text-xs font-mont font-semibold text-tg-purple-light">MOST POPULAR</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-mont text-xl font-bold text-white mb-2">Pro Arena</h3>
+            <p class="font-poppins text-sm text-tg-muted mb-4 leading-relaxed">1440p powerhouse with RTX 4070, mechanical keyboard, ultrawide 34" curved display.</p>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-bebas text-3xl text-tg-purple-light price-glow">$2,499</span>
+              <div class="flex items-center gap-1">
+                <span class="iconify text-yellow-400 text-sm" data-icon="lucide:star"></span>
+                <span class="text-sm font-poppins text-tg-muted">4.9</span>
+              </div>
+            </div>
+            <button class="glow-btn w-full text-white text-sm font-mont flex items-center justify-center gap-2">
+              Add to Cart
+              <span class="iconify" data-icon="lucide:shopping-cart"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="glass-card shine-effect rounded-2xl overflow-hidden fade-up group" style="transition-delay: 0.2s;">
+          <div class="relative overflow-hidden">
+            <img src="https://picsum.photos/seed/setup-ultra-luxury/600/400.jpg" alt="Ultra Setup" class="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700">
+            <div class="absolute inset-0 bg-gradient-to-t from-tg-dark/80 via-transparent to-transparent"></div>
+            <div class="absolute top-4 left-4 glass rounded-full px-3 py-1">
+              <span class="text-xs font-mont font-semibold text-tg-purple-light">ELITE</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-mont text-xl font-bold text-white mb-2">Ultra Throne</h3>
+            <p class="font-poppins text-sm text-tg-muted mb-4 leading-relaxed">The ultimate 4K dream. Dual OLED monitors, RTX 5090, custom water-cooling loop.</p>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-bebas text-3xl text-tg-purple-light price-glow">$5,999</span>
+              <div class="flex items-center gap-1">
+                <span class="iconify text-yellow-400 text-sm" data-icon="lucide:star"></span>
+                <span class="text-sm font-poppins text-tg-muted">5.0</span>
+              </div>
+            </div>
+            <button class="glow-btn w-full text-white text-sm font-mont flex items-center justify-center gap-2">
+              Add to Cart
+              <span class="iconify" data-icon="lucide:shopping-cart"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features" class="relative py-24 sm:py-32">
+    <div class="line-glow w-full mb-24"></div>
+    <div class="orb w-[350px] h-[350px] bg-tg-violet/10 bottom-[10%] left-[-5%]" style="animation: float-reverse 11s ease-in-out infinite;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-up">
+        <span class="text-xs font-mont font-semibold text-tg-purple-light tracking-[0.25em] uppercase">Why Choose Us</span>
+        <h2 class="font-cinzel text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-4 mb-6 tracking-wide">
+          Built for <span class="text-transparent bg-clip-text bg-gradient-to-r from-tg-purple-light to-tg-violet">Champions</span>
+        </h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Feature 1 -->
+        <div class="glass-card rounded-2xl p-6 text-center fade-up shine-effect group">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-tg-purple/20 to-tg-violet/10 border border-tg-purple/20 flex items-center justify-center mx-auto mb-5 group-hover:shadow-[0_0_30px_rgba(168,85,247,0.3)] transition-shadow duration-500">
+            <span class="iconify text-2xl text-tg-purple-light" data-icon="lucide:monitor"></span>
+          </div>
+          <h3 class="font-mont text-lg font-bold text-white mb-2">4K Displays</h3>
+          <p class="font-poppins text-sm text-tg-muted leading-relaxed">OLED and mini-LED monitors with 240Hz refresh rates for buttery smooth visuals.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="glass-card rounded-2xl p-6 text-center fade-up shine-effect group" style="transition-delay: 0.1s;">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-tg-purple/20 to-tg-violet/10 border border-tg-purple/20 flex items-center justify-center mx-auto mb-5 group-hover:shadow-[0_0_30px_rgba(168,85,247,0.3)] transition-shadow duration-500">
+            <span class="iconify text-2xl text-tg-purple-light" data-icon="lucide:cpu"></span>
+          </div>
+          <h3 class="font-mont text-lg font-bold text-white mb-2">Latest GPUs</h3>
+          <p class="font-poppins text-sm text-tg-muted leading-relaxed">RTX 5090 & RX 9070 XT powered builds for maximum frame rates and ray tracing.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="glass-card rounded-2xl p-6 text-center fade-up shine-effect group" style="transition-delay: 0.2s;">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-tg-purple/20 to-tg-violet/10 border border-tg-purple/20 flex items-center justify-center mx-auto mb-5 group-hover:shadow-[0_0_30px_rgba(168,85,247,0.3)] transition-shadow duration-500">
+            <span class="iconify text-2xl text-tg-purple-light" data-icon="lucide:palette"></span>
+          </div>
+          <h3 class="font-mont text-lg font-bold text-white mb-2">Custom RGB</h3>
+          <p class="font-poppins text-sm text-tg-muted leading-relaxed">Synchronized RGB lighting across all peripherals. 16.8 million colors at your control.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="glass-card rounded-2xl p-6 text-center fade-up shine-effect group" style="transition-delay: 0.3s;">
+          <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-tg-purple/20 to-tg-violet/10 border border-tg-purple/20 flex items-center justify-center mx-auto mb-5 group-hover:shadow-[0_0_30px_rgba(168,85,247,0.3)] transition-shadow duration-500">
+            <span class="iconify text-2xl text-tg-purple-light" data-icon="lucide:headphones"></span>
+          </div>
+          <h3 class="font-mont text-lg font-bold text-white mb-2">Spatial Audio</h3>
+          <p class="font-poppins text-sm text-tg-muted leading-relaxed">Dolby Atmos & DTS:X headsets with active noise cancellation for total immersion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BUILDS SHOWCASE ============ -->
+  <section id="builds" class="relative py-24 sm:py-32 overflow-hidden">
+    <div class="line-glow w-full mb-24"></div>
+    <div class="orb w-[500px] h-[500px] bg-tg-purple/10 top-[30%] left-[50%] -translate-x-1/2" style="animation: float 14s ease-in-out infinite;"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <!-- Left: Image Collage -->
+        <div class="fade-up relative">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="space-y-4">
+              <div class="rounded-2xl overflow-hidden glass p-1">
+                <img src="https://picsum.photos/seed/build-pc-internal/400/350.jpg" alt="PC Internal" class="rounded-xl w-full h-48 object-cover hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="rounded-2xl overflow-hidden glass p-1">
+                <img src="https://picsum.photos/seed/build-keyboard-rgb/400/300.jpg" alt="Keyboard" class="rounded-xl w-full h-36 object-cover hover:scale-105 transition-transform duration-500">
+              </div>
+            </div>
+            <div class="space-y-4 pt-8">
+              <div class="rounded-2xl overflow-hidden glass p-1">
+                <img src="https://picsum.photos/seed/build-monitor-glow/400/300.jpg" alt="Monitor" class="rounded-xl w-full h-36 object-cover hover:scale-105 transition-transform duration-500">
+              </div>
+              <div class="rounded-2xl overflow-hidden glass p-1">
+                <img src="https://picsum.photos/seed/build-headset-desk/400/350.jpg" alt="Headset" class="rounded-xl w-full h-48 object-cover hover:scale-105 transition-transform duration-500">
+              </div>
+            </div>
+          </div>
+          <!-- Floating stat -->
+          <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 glass-strong rounded-2xl px-8 py-4 flex items-center gap-6">
+            <div class="text-center">
+              <div class="font-bebas text-2xl text-tg-purple-light">240Hz</div>
+              <div class="text-xs font-poppins text-tg-muted">Refresh</div>
+            </div>
+            <div class="w-px h-10 bg-tg-border"></div>
+            <div class="text-center">
+              <div class="font-bebas text-2xl text-tg-purple-light">0.5ms</div>
+              <div class="text-xs font-poppins text-tg-muted">Response</div>
+            </div>
+            <div class="w-px h-10 bg-tg-border"></div>
+            <div class="text-center">
+              <div class="font-bebas text-2xl text-tg-purple-light">4K</div>
+              <div class="text-xs font-poppins text-tg-muted">Resolution</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Specs -->
+        <div class="fade-up" style="transition-delay: 0.2s;">
+          <span class="text-xs font-mont font-semibold text-tg-purple-light tracking-[0.25em] uppercase">Performance Specs</span>
+          <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white mt-4 mb-6 tracking-wide">
+            Engineered to <span class="text-transparent bg-clip-text bg-gradient-to-r from-tg-purple-light to-tg-violet">Dominate</span>
+          </h2>
+          <p class="font-poppins text-tg-muted leading-relaxed mb-8">Every component benchmarked, stress-tested, and optimized for competitive gaming. No compromises.</p>
+
+          <!-- Spec Bars -->
+          <div class="space-y-5 mb-10">
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-mont font-medium text-white">GPU Performance</span>
+                <span class="text-sm font-poppins text-tg-purple-light">98%</span>
+              </div>
+              <div class="spec-bar"><div class="spec-bar-fill" style="--fill: 98%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-mont font-medium text-white">CPU Multi-Core</span>
+                <span class="text-sm font-poppins text-tg-purple-light">95%</span>
+              </div>
+              <div class="spec-bar"><div class="spec-bar-fill" style="--fill: 95%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-mont font-medium text-white">Cooling Efficiency</span>
+                <span class="text-sm font-poppins text-tg-purple-light">92%</span>
+              </div>
+              <div class="spec-bar"><div class="spec-bar-fill" style="--fill: 92%;"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-2">
+                <span class="text-sm font-mont font-medium text-white">Aesthetic Score</span>
+                <span class="text-sm font-poppins text-tg-purple-light">100%</span>
+              </div>
+              <div class="spec-bar"><div class="spec-bar-fill" style="--fill: 100%;"></div></div>
+            </div>
+          </div>
+
+          <a href="#products" class="glow-btn text-white text-sm font-mont inline-flex items-center gap-2">
+            Build Yours Now
+            <span class="iconify" data-icon="lucide:arrow-right"></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LUXURY BANNER ============ -->
+  <section class="relative py-20 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-r from-tg-purple-deep/30 via-tg-purple/10 to-tg-purple-deep/30"></div>
+    <div class="absolute inset-0 grid-bg"></div>
+    <div class="line-glow w-full absolute top-0"></div>
+    <div class="line-glow w-full absolute bottom-0"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10 fade-up">
+      <span class="font-cinzel text-xs font-semibold tracking-[0.4em] text-tg-purple-light uppercase">Limited Edition</span>
+      <h2 class="font-cinzel text-4xl sm:text-5xl lg:text-6xl font-bold text-white mt-6 mb-6 text-glow tracking-wide">
+        The Obsidian Collection
+      </h2>
+      <p class="font-poppins text-tg-muted max-w-2xl mx-auto mb-10 leading-relaxed">Hand-crafted setups with matte black finishes, purple LED accents, and premium materials. Only 100 units worldwide.</p>
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="#" class="glow-btn text-white font-mont text-sm inline-flex items-center gap-2">
+          Reserve Yours
+          <span class="iconify" data-icon="lucide:crown"></span>
+        </a>
+        <a href="#" class="glow-btn-outline text-white font-mont text-sm inline-flex items-center gap-2">
+          View Collection
+          <span class="iconify" data-icon="lucide:eye"></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REVIEWS ============ -->
+  <section id="reviews" class="relative py-24 sm:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-up">
+        <span class="text-xs font-mont font-semibold text-tg-purple-light tracking-[0.25em] uppercase">Testimonials</span>
+        <h2 class="font-cinzel text-3xl sm:text-4xl lg:text-5xl font-bold text-white mt-4 mb-6 tracking-wide">
+          What Gamers <span class="text-transparent bg-clip-text bg-gradient-to-r from-tg-purple-light to-tg-violet">Say</span>
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Review 1 -->
+        <div class="glass-card rounded-2xl p-8 fade-up shine-effect">
+          <div class="flex gap-1 mb-4">
+            <span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+            <span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+            <span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+            <span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+            <span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+          </div>
+          <p class="font-poppins text-sm text-tg-muted leading-relaxed mb-6">"The Pro Arena setup completely transformed my ranked games. 1440p at 144Hz is a game-changer. The cable management alone is worth it."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-tg-purple to-tg-violet flex items-center justify-center font-mont font-bold text-sm text-white">AK</div>
+            <div>
+              <div class="text-sm font-mont font-semibold text-white">Alex Kim</div>
+              <div class="text-xs font-poppins text-tg-muted">Diamond Rank — Valorant</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="glass-card rounded-2xl p-8 fade-up shine-effect" style="transition-delay: 0.1s;">
+          <div class="flex gap-1 mb-4">
+            <span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+            <span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+            <span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+            <span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+            <span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+          </div>
+          <p class="font-poppins text-sm text-tg-muted leading-relaxed mb-6">"I stream 6 hours daily and the Ultra Throne handles everything flawlessly. The dual OLED setup makes my content look absolutely premium."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-tg-purple to-tg-violet flex items-center justify-center font-mont font-bold text-sm text-white">SR</div>
+            <div>
+              <div class="text-sm font-mont font-semibold text-white">Sarah Rivera</div>
+              <div class="text-xs font-poppins text-tg-muted">Twitch Partner — 120K followers</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="glass-card rounded-2xl p-8 fade-up shine-effect" style="transition-delay: 0.2s;">
+          <div class="flex gap-1 mb-4">
+            <span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+            <span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+            <span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+            <span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+            <span class="iconify text-yellow-400" data-icon="lucide:star"></span>
+          </div>
+          <p class="font-poppins text-sm text-tg-muted leading-relaxed mb-6">"Went from a laptop to the Entry Forge and I'm blown away. The RGB syncing is seamless and the build quality is insane for the price."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-gradient-to-br from-tg-purple to-tg-violet flex items-center justify-center font-mont font-bold text-sm text-white">JT</div>
+            <div>
+              <div class="text-sm font-mont font-semibold text-white">Jake Turner</div>
+              <div class="text-xs font-poppins text-tg-muted">Content Creator — YouTube</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT / CTA ============ -->
+  <section id="contact" class="relative py-24 sm:py-32">
+    <div class="line-glow w-full mb-24"></div>
+    <div class="orb w-[400px] h-[400px] bg-tg-purple/15 bottom-[0%] right-[10%]" style="animation: float 13s ease-in-out infinite 2s;"></div>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-strong rounded-3xl p-8 sm:p-12 lg:p-16 fade-up relative overflow-hidden">
+        <!-- Background decoration -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-tg-purple/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-48 h-48 bg-tg-violet/5 rounded-full blur-3xl"></div>
+
+        <div class="relative z-10">
+          <div class="text-center mb-10">
+            <span class="text-xs font-mont font-semibold text-tg-purple-light tracking-[0.25em] uppercase">Get in Touch</span>
+            <h2 class="font-cinzel text-3xl sm:text-4xl font-bold text-white mt-4 mb-4 tracking-wide">
+              Customize Your <span class="text-transparent bg-clip-text bg-gradient-to-r from-tg-purple-light to-tg-violet">Dream Setup</span>
+            </h2>
+            <p class="font-poppins text-tg-muted max-w-lg mx-auto">Tell us your budget, favorite games, and aesthetic preferences. We'll build something extraordinary.</p>
+          </div>
+
+          <form id="contactForm" class="space-y-5">
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="text-xs font-mont font-medium text-tg-muted tracking-wider uppercase mb-2 block">Name</label>
+                <input type="text" placeholder="Your name" class="w-full bg-white/5 border border-tg-border rounded-xl px-4 py-3.5 text-sm font-poppins text-white placeholder-tg-muted/50 focus:outline-none focus:border-tg-purple/50 focus:shadow-[0_0_20px_rgba(168,85,247,0.1)] transition-all">
+              </div>
+              <div>
+                <label class="text-xs font-mont font-medium text-tg-muted tracking-wider uppercase mb-2 block">Email</label>
+                <input type="email" placeholder="your@email.com" class="w-full bg-white/5 border border-tg-border rounded-xl px-4 py-3.5 text-sm font-poppins text-white placeholder-tg-muted/50 focus:outline-none focus:border-tg-purple/50 focus:shadow-[0_0_20px_rgba(168,85,247,0.1)] transition-all">
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="text-xs font-mont font-medium text-tg-muted tracking-wider uppercase mb-2 block">Budget</label>
+                <select class="w-full bg-white/5 border border-tg-border rounded-xl px-4 py-3.5 text-sm font-poppins text-tg-muted focus:outline-none focus:border-tg-purple/50 focus:shadow-[0_0_20px_rgba(168,85,247,0.1)] transition-all appearance-none cursor-pointer">
+                  <option value="">Select range</option>
+                  <option value="800">$800 - $1,500</option>
+                  <option value="1500">$1,500 - $3,000</option>
+                  <option value="3000">$3,000 - $5,000</option>
+                  <option value="5000">$5,000+</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-mont font-medium text-tg-muted tracking-wider uppercase mb-2 block">Setup Type</label>
+                <select class="w-full bg-white/5 border border-tg-border rounded-xl px-4 py-3.5 text-sm font-poppins text-tg-muted focus:outline-none focus:border-tg-purple/50 focus:shadow-[0_0_20px_rgba(168,85,247,0.1)] transition-all appearance-none cursor-pointer">
+                  <option value="">Select type</option>
+                  <option value="fps">FPS / Competitive</option>
+                  <option value="streaming">Streaming</option>
+                  <option value="rpg">RPG / Open World</option>
+                  <option value="ultra">Ultra Premium</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="text-xs font-mont font-medium text-tg-muted tracking-wider uppercase mb-2 block">Message</label>
+              <textarea rows="4" placeholder="Tell us about your dream setup..." class="w-full bg-white/5 border border-tg-border rounded-xl px-4 py-3.5 text-sm font-poppins text-white placeholder-tg-muted/50 focus:outline-none focus:border-tg-purple/50 focus:shadow-[0_0_20px_rgba(168,85,247,0.1)] transition-all resize-none"></textarea>
+            </div>
+            <div class="text-center pt-2">
+              <button type="submit" class="glow-btn text-white font-mont text-sm inline-flex items-center gap-2 px-12">
+                Send Request
+                <span class="iconify" data-icon="lucide:send"></span>
+              </button>
+            </div>
+            <div id="formMessage" class="text-center hidden">
+              <p class="text-sm font-poppins text-tg-purple-light"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="relative border-t border-tg-border pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+        <!-- Brand -->
+        <div class="lg:col-span-1">
+          <a href="#" class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-tg-purple to-tg-violet flex items-center justify-center">
+              <span class="iconify text-white text-xl" data-icon="lucide:gamepad-2"></span>
+            </div>
+            <span class="font-cinzel text-lg font-bold tracking-wider text-white">TECH <span class="text-tg-purple-light">GAMING</span></span>
+          </a>
+          <p class="font-poppins text-sm text-tg-muted leading-relaxed mb-6">Premium gaming setups crafted for performance, aesthetics, and the ultimate gaming experience.</p>
+          <div class="flex gap-3">
+            <a href="#" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:border-tg-purple/50 hover:shadow-[0_0_15px_rgba(168,85,247,0.2)] transition-all">
+              <span class="iconify text-tg-muted hover:text-white transition-colors" data-icon="lucide:twitter"></span>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:border-tg-purple/50 hover:shadow-[0_0_15px_rgba(168,85,247,0.2)] transition-all">
+              <span class="iconify text-tg-muted hover:text-white transition-colors" data-icon="lucide:instagram"></span>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:border-tg-purple/50 hover:shadow-[0_0_15px_rgba(168,85,247,0.2)] transition-all">
+              <span class="iconify text-tg-muted hover:text-white transition-colors" data-icon="lucide:youtube"></span>
+            </a>
+            <a href="#" class="w-9 h-9 rounded-lg glass flex items-center justify-center hover:border-tg-purple/50 hover:shadow-[0_0_15px_rgba(168,85,247,0.2)] transition-all">
+              <span class="iconify text-tg-muted hover:text-white transition-colors" data-icon="lucide:twitch"></span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Products -->
+        <div>
+          <h4 class="font-mont text-sm font-bold text-white tracking-wider uppercase mb-5">Setups</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="font-poppins text-sm text-tg-muted hover:text-tg-purple-light transition-colors">Entry Forge</a></li>
+            <li><a href="#" class="font-poppins text-sm text-tg-muted hover:text-tg-purple-light transition-colors">Pro Arena</a></li>
+            <li><a href="#" class="font-poppins text-sm text-tg-muted hover:text-tg-purple-light transition-colors">Ultra Throne</a></li>
+            <li><a href="#" class="font-poppins text-sm text-tg-muted hover:text-tg-purple-light transition-colors">Obsidian Collection</a></li>
+            <li><a href="#" class="font-poppins text-sm text-tg-muted hover:text-tg-purple-light transition-colors">Custom Builds</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
+        <div>
+          <h4 class="font-mont text-sm font-bold text-white tracking-wider uppercase mb-5">Company</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="font-poppins text-sm text-tg-muted hover:text-tg-purple-light transition-colors">About Us</a></li>
+            <li><a href="#" class="font-poppins text-sm text-tg-muted hover:text-tg-purple-light transition-colors">Careers</a></li>
+            <li><a href="#" class="font-poppins text-sm text-tg-muted hover:text-tg-purple-light transition-colors">Blog</a></li>
+            <li><a href="#" class="font-poppins text-sm text-tg-muted hover:text-tg-purple-light transition-colors">Press Kit</a></li>
+            <li><a href="#" class="font-poppins text-sm text-tg-muted hover:text-tg-purple-light transition-colors">Partners</a></li>
+          </ul>
+        </div>
+
+        <!-- Support -->
+        <div>
+          <h4 class="font-mont text-sm font-bold text-white tracking-wider uppercase mb-5">Support</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="font-poppins text-sm text-tg-muted hover:text-tg-purple-light transition-colors">Help Center</a></li>
+            <li><a href="#" class="font-poppins text-sm text-tg-muted hover:text-tg-purple-light transition-colors">Warranty</a></li>
+            <li><a href="#" class="font-poppins text-sm text-tg-muted hover:text-tg-purple-light transition-colors">Shipping Info</a></li>
+            <li><a href="#" class="font-poppins text-sm text-tg-muted hover:text-tg-purple-light transition-colors">Returns</a></li>
+            <li><a href="#" class="font-poppins text-sm text-tg-muted hover:text-tg-purple-light transition-colors">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="line-glow w-full mb-8"></div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs font-poppins text-tg-muted/60">© 2025 Tech Gaming. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#" class="text-xs font-poppins text-tg-muted/60 hover:text-tg-purple-light transition-colors">Privacy Policy</a>
+          <a href="#" class="text-xs font-poppins text-tg-muted/60 hover:text-tg-purple-light transition-colors">Terms of Service</a>
+          <a href="#" class="text-xs font-poppins text-tg-muted/60 hover:text-tg-purple-light transition-colors">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script>
+    // ---- Navbar scroll effect ----
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll > 50) {
+        navbar.classList.add('glass');
+        navbar.style.borderBottom = '1px solid rgba(168,85,247,0.1)';
+      } else {
+        navbar.classList.remove('glass');
+        navbar.style.borderBottom = 'none';
+      }
+      lastScroll = currentScroll;
+    });
+
+    // ---- Mobile Menu ----
+    const menuToggle = document.getElementById('menuToggle');
+    const menuClose = document.getElementById('menuClose');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuToggle.addEventListener('click', () => mobileMenu.classList.add('open'));
+    menuClose.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // ---- Scroll Reveal ----
+    const fadeEls = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Animate spec bars inside
+          entry.target.querySelectorAll('.spec-bar-fill').forEach(bar => {
+            bar.classList.add('animated');
+          });
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+    fadeEls.forEach(el => observer.observe(el));
+
+    // ---- Counter Animation ----
+    const counters = document.querySelectorAll('.counter-value');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const el = entry.target;
+          const target = parseInt(el.dataset.target);
+          let current = 0;
+          const increment = target / 60;
+          const timer = setInterval(() => {
+            current += increment;
+            if (current >= target) {
+              current = target;
+              clearInterval(timer);
+            }
+            el.textContent = Math.floor(current).toLocaleString();
+            if (target === 98) el.textContent = Math.floor(current) + '%';
+            if (target === 50) el.textContent = Math.floor(current) + '+';
+          }, 30);
+          counterObserver.unobserve(el);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => counterObserver.observe(c));
+
+    // ---- Contact Form ----
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formMessage.classList.remove('hidden');
+      formMessage.querySelector('p').textContent = '✨ Your request has been sent! We\'ll reach out within 24 hours.';
+      formMessage.querySelector('p').classList.add('text-tg-purple-light');
+      contactForm.reset();
+      setTimeout(() => {
+        formMessage.classList.add('hidden');
+      }, 5000);
+    });
+
+    // ---- Add to Cart Toast ----
+    const cartBtns = document.querySelectorAll('.glow-btn');
+    cartBtns.forEach(btn => {
+      if (btn.textContent.includes('Add to Cart')) {
+        btn.addEventListener('click', function() {
+          const originalText = this.innerHTML;
+          this.innerHTML = '<span class="iconify" data-icon="lucide:check"></span> Added!';
+          this.style.background = 'linear-gradient(135deg, #059669, #10b981)';
+          setTimeout(() => {
+            this.innerHTML = originalText;
+            this.style.background = '';
+          }, 2000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
